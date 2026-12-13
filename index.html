@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#30ace9">
+<title>冲鸭！芝加哥河大赛 · Chicago River Rally</title>
+<link rel="icon" href="./hero.webp">
+<link rel="stylesheet" href="./game.css">
+</head>
+<body>
+<canvas id="river" aria-label="芝加哥河上的小黄鸭竞速赛道"></canvas>
+<header>
+ <div class="chip" id="wallet"><svg viewBox="0 0 24 24" fill="#ffcf29" stroke="#183253" stroke-width="1.7"><path d="M6 3h12v5c0 5-3 8-6 8S6 13 6 8zM6 5H2q0 7 6 7m10-7h4q0 7-6 7m-4 4v4m-5 1h10"/></svg><b id="points">0</b> 积分</div>
+ <button class="chip" id="pause" aria-label="暂停比赛" hidden>Ⅱ</button>
+ <button class="chip" id="sound" aria-label="开启音效"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round"><path d="M3 9h4l6-5v16l-6-5H3z" fill="currentColor"/><path id="wave" d="M17 9l5 6m0-6-5 6"/></svg></button>
+</header>
+<main id="home">
+ <section class="logo">
+  <div class="label"><i></i> CHICAGO RIVER RALLY <i></i></div>
+  <h1 data-text="冲鸭!">冲鸭!</h1>
+  <b class="subtitle">芝加哥河小黄鸭大赛</b>
+ </section>
+ <section class="join">
+  <label class="nick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"><path d="M3 21l5-1L21 7l-4-4L4 16zM14 6l4 4"/></svg><input id="name" aria-label="参赛昵称" value="闪电小黄鸭" maxlength="8" autocomplete="off" spellcheck="false"></label>
+  <button id="go" class="primary">立即开赛 <span>➜</span></button>
+  <p>戴红发带的是你 · 23 只电脑鸭陪跑</p>
+ </section>
+</main>
+<main hidden id="play">
+ <aside class="position"><small>当前名次</small><div><b id="rank">1</b> / 24</div></aside>
+ <div id="meter"><div id="distance"></div><div class="track"><div id="progress"></div></div><i></i></div>
+ <div id="count" role="status"></div>
+ <div id="tip"></div>
+ <div id="controls">
+  <button class="steer" id="left" aria-label="向左">◀</button><button class="steer" id="right" aria-label="向右">▶</button>
+  <button id="dash" aria-label="冲刺"><svg viewBox="0 0 24 24" fill="#ffffea" stroke="#142c4d" stroke-width="1.6" stroke-linejoin="round"><path d="M13 1L3 14h8l-1 9 11-14h-9z"/></svg><span id="fuel">冲刺</span></button>
+ </div>
+ <small class="hint">← → 转向　空格冲刺　躲红浮标，踩绿箭头加速</small>
+</main>
+<section id="break" class="modal" hidden>
+ <div class="card"><h2>比赛暂停</h2>
+ <button id="resume" class="primary">继续比赛</button><button class="link" id="quit">返回首页</button></div>
+</section>
+<section id="result" class="modal" hidden>
+ <div class="card">
+  <div class="label"><i></i> FINISH <i></i></div>
+  <h2 id="medal"></h2>
+  <p id="champ"></p>
+  <strong id="reward"></strong>
+  <p id="stats"></p>
+  <button class="primary" id="again">再来一局</button>
+  <button class="link" id="back">返回首页</button><small id="next"></small>
+ </div>
+</section>
+<script src="./race.js"></script><script src="./scene.js"></script><script src="./game.js"></script>
+</body>
+</html>
